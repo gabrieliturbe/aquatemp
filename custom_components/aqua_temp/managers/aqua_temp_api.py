@@ -356,7 +356,9 @@ class AquaTempAPI:
 
         await self._perform_action(request_data, fan_pc_key)
 
-    async def set_protocol_values(self, device_code: str, values: dict[str, str]):
+    async def set_protocol_values(
+        self, device_code: str, values: dict[str, str], endpoint: str | None = None
+    ):
         """Write one or more protocol codes, as the app does for its settings.
 
         Used for the pump's local timer. Codes are sent exactly as named; if
@@ -384,7 +386,7 @@ class AquaTempAPI:
 
         for attempt, lower in enumerate((False, True, False)):
             response = await self._post_request(
-                Endpoints.DeviceControl, build(lower)
+                endpoint or Endpoints.DeviceControl, build(lower)
             )
             error_msg = response.get(param_error_msg) if response else None
 
@@ -635,7 +637,7 @@ class AquaTempAPI:
 
         url = f"{param_url}/{endpoint}{param_suffix}"
 
-        if endpoint == Endpoints.DeviceControl:
+        if endpoint in (Endpoints.DeviceControl, Endpoints.DeviceControlV3):
             _LOGGER.info(f"Sending request to control device, Data: {data}")
 
         async with self._session.post(

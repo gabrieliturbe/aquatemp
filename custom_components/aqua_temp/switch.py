@@ -8,6 +8,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
 from .common.base_entity import BaseEntity, async_setup_base_entry
+from .common.endpoints import Endpoints
 from .common.entity_descriptions import AquaTempSwitchEntityDescription
 from .managers.aqua_temp_coordinator import AquaTempCoordinator
 
@@ -54,12 +55,14 @@ class AquaTempSwitchEntity(BaseEntity, SwitchEntity, ABC):
         await self.local_coordinator.set_protocol_values(
             self.device_code,
             {self.entity_description.key: self.entity_description.on_value},
+            Endpoints.DeviceControlV3,
         )
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self.local_coordinator.set_protocol_values(
             self.device_code,
             {self.entity_description.key: self.entity_description.off_value},
+            Endpoints.DeviceControlV3,
         )
 
     def _handle_coordinator_update(self) -> None:

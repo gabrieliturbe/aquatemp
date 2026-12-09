@@ -146,8 +146,10 @@ class AquaTempCoordinator(DataUpdateCoordinator):
 
         await self.async_request_refresh()
 
-    async def set_protocol_values(self, device_code: str, values: dict[str, str]):
-        await self._api.set_protocol_values(device_code, values)
+    async def set_protocol_values(
+        self, device_code: str, values: dict[str, str], endpoint: str | None = None
+    ):
+        await self._api.set_protocol_values(device_code, values, endpoint)
 
         self.async_update_listeners()
 

@@ -15,6 +15,14 @@ from .managers.aqua_temp_coordinator import AquaTempCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
+# Numeric twins of the local timer codes, as reported by the cloud.
+NUMERIC_CODES = {
+    "SetTimer1StartHour": "1150",
+    "SetTimer1StartMinute": "1151",
+    "SetTimer1StopHour": "1152",
+    "SetTimer1StopMinute": "1153",
+}
+
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities
@@ -108,8 +116,8 @@ class AquaTempTimerHourSelectEntity(BaseEntity, SelectEntity, ABC):
         await self.local_coordinator.set_protocol_values(
             self.device_code,
             {
-                self.entity_description.key: str(hour),
-                self.entity_description.minute_code: "0",
+                NUMERIC_CODES[self.entity_description.key]: str(hour),
+                NUMERIC_CODES[self.entity_description.minute_code]: "0",
             },
         )
 
