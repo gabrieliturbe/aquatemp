@@ -60,6 +60,9 @@ class AquaTempSwitchEntityDescription(
     platform: Platform | None = Platform.SWITCH
     on_value: str = "1"
     off_value: str = "0"
+    # The control endpoint accepts the named code but does not apply it;
+    # the numeric twin of the same setting does work.
+    write_code: str
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -74,6 +77,8 @@ class AquaTempTimerHourSelectEntityDescription(
 
     platform: Platform | None = Platform.SELECT
     minute_code: str
+    write_code: str
+    minute_write_code: str
 
 
 TIMER_HOUR_OPTIONS = [f"{hour:02d}:00" for hour in range(24)]
@@ -82,11 +87,13 @@ LOCAL_TIMER_ENTITY_DESCRIPTIONS: list[AquaTempEntityDescription] = [
     AquaTempSwitchEntityDescription(
         key="EnTimer1On",
         name="Timer On",
+        write_code="1158",
         icon="mdi:timer-play-outline",
     ),
     AquaTempSwitchEntityDescription(
         key="EnTimer1Off",
         name="Timer Off",
+        write_code="1159",
         icon="mdi:timer-stop-outline",
     ),
     AquaTempTimerHourSelectEntityDescription(
@@ -95,6 +102,8 @@ LOCAL_TIMER_ENTITY_DESCRIPTIONS: list[AquaTempEntityDescription] = [
         icon="mdi:clock-start",
         options=TIMER_HOUR_OPTIONS,
         minute_code="SetTimer1StartMinute",
+        write_code="1150",
+        minute_write_code="1151",
     ),
     AquaTempTimerHourSelectEntityDescription(
         key="SetTimer1StopHour",
@@ -102,6 +111,8 @@ LOCAL_TIMER_ENTITY_DESCRIPTIONS: list[AquaTempEntityDescription] = [
         icon="mdi:clock-end",
         options=TIMER_HOUR_OPTIONS,
         minute_code="SetTimer1StopMinute",
+        write_code="1152",
+        minute_write_code="1153",
     ),
     # Polled so the current minute can be shown, not exposed as entities.
     AquaTempEntityDescription(key="SetTimer1StartMinute", name="Timer On Minute"),

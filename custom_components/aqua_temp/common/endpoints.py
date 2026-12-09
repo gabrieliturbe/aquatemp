@@ -6,7 +6,6 @@ class Endpoints:
     ListSharedTobeDevices = "app/device/getMyTobeAppectDeviceShareDataList"
     DeviceStatus = "app/device/getDeviceStatus"
     DeviceControl = "app/device/control"
-    DeviceControlV3 = "app/device/v3/control"
     DeviceFault = "app/device/getFaultDataByDeviceCode"
     DeviceData = "app/device/getDataByCode"
     DevicePassthroughInstruction = "device/sendDevicePassthroughInstruction"

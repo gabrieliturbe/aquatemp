@@ -357,55 +357,55 @@ class AquaTempAPI:
         await self._perform_action(request_data, fan_pc_key)
 
     async def set_protocol_values(
-        self, device_code: str, values: dict[str, str], endpoint: str | None = None
+        self,
+        device_code: str,
+        values: dict[str, str],
+        cache_keys: dict[str, str] | None = None,
     ):
         """Write one or more protocol codes, as the app does for its settings.
 
-        Used for the pump's local timer. Codes are sent exactly as named; if
-        the cloud rejects them, they are retried once in lower case, which is
-        how this API expects some codes (such as power).
+        Used for the pump's local timer. cache_keys maps a written code to the
+        code it is read back under, so the state updates without waiting for
+        the next poll. An expired token is refreshed and the write retried once.
         """
         param_device_code = self._config_manager.get_api_param(APIParam.DeviceCode)
         param_protocol_code = self._config_manager.get_api_param(APIParam.ProtocolCode)
         param_error_msg = self._config_manager.get_api_param(APIParam.ErrorMessage)
         param_error_code = self._config_manager.get_api_param(APIParam.ErrorCode)
 
-        def build(lower: bool) -> dict:
-            return {
-                DEVICE_CONTROL_PARAM: [
-                    {
-                        param_device_code: device_code,
-                        param_protocol_code: code.lower() if lower else code,
-                        DEVICE_CONTROL_VALUE: value,
-                    }
-                    for code, value in values.items()
-                ]
-            }
+        request_data = {
+            DEVICE_CONTROL_PARAM: [
+                {
+                    param_device_code: device_code,
+                    param_protocol_code: code,
+                    DEVICE_CONTROL_VALUE: value,
+                }
+                for code, value in values.items()
+            ]
+        }
 
         last_error = None
 
-        for attempt, lower in enumerate((False, True, False)):
-            response = await self._post_request(
-                endpoint or Endpoints.DeviceControl, build(lower)
-            )
+        for attempt in range(2):
+            response = await self._post_request(Endpoints.DeviceControl, request_data)
             error_msg = response.get(param_error_msg) if response else None
 
             if error_msg == "Success":
                 device = self._devices.get(device_code)
                 if device is not None:
                     for code, value in values.items():
-                        device[code] = str(value)
+                        device[(cache_keys or {}).get(code, code)] = str(value)
                 return
 
             error_code = response.get(param_error_code) if response else None
             last_error = f"{error_code}: {error_msg}"
 
-            if error_code == "-100" and attempt < 2:
+            if error_code == "-100" and attempt == 0:
                 self.set_token()
                 await self._connect()
 
         raise OperationFailedException(
-            ",".join(values.keys()), build(False), last_error
+            ",".join(values.keys()), request_data, last_error
         )
 
     async def _perform_action(
@@ -637,7 +637,7 @@ class AquaTempAPI:
 
         url = f"{param_url}/{endpoint}{param_suffix}"
 
-        if endpoint in (Endpoints.DeviceControl, Endpoints.DeviceControlV3):
+        if endpoint == Endpoints.DeviceControl:
             _LOGGER.info(f"Sending request to control device, Data: {data}")
 
         async with self._session.post(
