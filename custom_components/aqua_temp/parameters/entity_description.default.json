@@ -1150,5 +1150,330 @@
     "platform": "sensor",
     "device_class": null,
     "unit_of_measurement": null
+  },
+  {
+    "key": "1150",
+    "name": "Probe 1150",
+    "platform": null
+  },
+  {
+    "key": "1151",
+    "name": "Probe 1151",
+    "platform": null
+  },
+  {
+    "key": "1152",
+    "name": "Probe 1152",
+    "platform": null
+  },
+  {
+    "key": "1153",
+    "name": "Probe 1153",
+    "platform": null
+  },
+  {
+    "key": "1154",
+    "name": "Probe 1154",
+    "platform": null
+  },
+  {
+    "key": "1155",
+    "name": "Probe 1155",
+    "platform": null
+  },
+  {
+    "key": "1156",
+    "name": "Probe 1156",
+    "platform": null
+  },
+  {
+    "key": "1157",
+    "name": "Probe 1157",
+    "platform": null
+  },
+  {
+    "key": "1160",
+    "name": "Probe 1160",
+    "platform": null
+  },
+  {
+    "key": "1161",
+    "name": "Probe 1161",
+    "platform": null
+  },
+  {
+    "key": "1162",
+    "name": "Probe 1162",
+    "platform": null
+  },
+  {
+    "key": "1163",
+    "name": "Probe 1163",
+    "platform": null
+  },
+  {
+    "key": "1164",
+    "name": "Probe 1164",
+    "platform": null
+  },
+  {
+    "key": "1165",
+    "name": "Probe 1165",
+    "platform": null
+  },
+  {
+    "key": "1166",
+    "name": "Probe 1166",
+    "platform": null
+  },
+  {
+    "key": "1167",
+    "name": "Probe 1167",
+    "platform": null
+  },
+  {
+    "key": "1168",
+    "name": "Probe 1168",
+    "platform": null
+  },
+  {
+    "key": "1169",
+    "name": "Probe 1169",
+    "platform": null
+  },
+  {
+    "key": "1170",
+    "name": "Probe 1170",
+    "platform": null
+  },
+  {
+    "key": "1171",
+    "name": "Probe 1171",
+    "platform": null
+  },
+  {
+    "key": "1172",
+    "name": "Probe 1172",
+    "platform": null
+  },
+  {
+    "key": "1173",
+    "name": "Probe 1173",
+    "platform": null
+  },
+  {
+    "key": "1174",
+    "name": "Probe 1174",
+    "platform": null
+  },
+  {
+    "key": "1175",
+    "name": "Probe 1175",
+    "platform": null
+  },
+  {
+    "key": "1176",
+    "name": "Probe 1176",
+    "platform": null
+  },
+  {
+    "key": "1177",
+    "name": "Probe 1177",
+    "platform": null
+  },
+  {
+    "key": "1178",
+    "name": "Probe 1178",
+    "platform": null
+  },
+  {
+    "key": "1179",
+    "name": "Probe 1179",
+    "platform": null
+  },
+  {
+    "key": "2060",
+    "name": "Probe 2060",
+    "platform": null
+  },
+  {
+    "key": "2061",
+    "name": "Probe 2061",
+    "platform": null
+  },
+  {
+    "key": "2062",
+    "name": "Probe 2062",
+    "platform": null
+  },
+  {
+    "key": "2063",
+    "name": "Probe 2063",
+    "platform": null
+  },
+  {
+    "key": "2065",
+    "name": "Probe 2065",
+    "platform": null
+  },
+  {
+    "key": "2066",
+    "name": "Probe 2066",
+    "platform": null
+  },
+  {
+    "key": "2067",
+    "name": "Probe 2067",
+    "platform": null
+  },
+  {
+    "key": "2068",
+    "name": "Probe 2068",
+    "platform": null
+  },
+  {
+    "key": "2069",
+    "name": "Probe 2069",
+    "platform": null
+  },
+  {
+    "key": "2070",
+    "name": "Probe 2070",
+    "platform": null
+  },
+  {
+    "key": "2071",
+    "name": "Probe 2071",
+    "platform": null
+  },
+  {
+    "key": "2072",
+    "name": "Probe 2072",
+    "platform": null
+  },
+  {
+    "key": "2073",
+    "name": "Probe 2073",
+    "platform": null
+  },
+  {
+    "key": "2078",
+    "name": "Probe 2078",
+    "platform": null
+  },
+  {
+    "key": "2079",
+    "name": "Probe 2079",
+    "platform": null
+  },
+  {
+    "key": "2080",
+    "name": "Probe 2080",
+    "platform": null
+  },
+  {
+    "key": "2081",
+    "name": "Probe 2081",
+    "platform": null
+  },
+  {
+    "key": "2082",
+    "name": "Probe 2082",
+    "platform": null
+  },
+  {
+    "key": "2083",
+    "name": "Probe 2083",
+    "platform": null
+  },
+  {
+    "key": "2084",
+    "name": "Probe 2084",
+    "platform": null
+  },
+  {
+    "key": "2085",
+    "name": "Probe 2085",
+    "platform": null
+  },
+  {
+    "key": "2086",
+    "name": "Probe 2086",
+    "platform": null
+  },
+  {
+    "key": "2087",
+    "name": "Probe 2087",
+    "platform": null
+  },
+  {
+    "key": "2088",
+    "name": "Probe 2088",
+    "platform": null
+  },
+  {
+    "key": "2089",
+    "name": "Probe 2089",
+    "platform": null
+  },
+  {
+    "key": "EnTimer1On",
+    "name": "Probe EnTimer1On",
+    "platform": null
+  },
+  {
+    "key": "EnTimer1Off",
+    "name": "Probe EnTimer1Off",
+    "platform": null
+  },
+  {
+    "key": "SetTimer1StartHour",
+    "name": "Probe SetTimer1StartHour",
+    "platform": null
+  },
+  {
+    "key": "SetTimer1StartMinute",
+    "name": "Probe SetTimer1StartMinute",
+    "platform": null
+  },
+  {
+    "key": "SetTimer1StopHour",
+    "name": "Probe SetTimer1StopHour",
+    "platform": null
+  },
+  {
+    "key": "SetTimer1StopMinute",
+    "name": "Probe SetTimer1StopMinute",
+    "platform": null
+  },
+  {
+    "key": "EnTimerSlient",
+    "name": "Probe EnTimerSlient",
+    "platform": null
+  },
+  {
+    "key": "SetTimerSlientStartTime",
+    "name": "Probe SetTimerSlientStartTime",
+    "platform": null
+  },
+  {
+    "key": "SetTimerSlientStopTime",
+    "name": "Probe SetTimerSlientStopTime",
+    "platform": null
+  },
+  {
+    "key": "EnAPPTimeUpdate",
+    "name": "Probe EnAPPTimeUpdate",
+    "platform": null
+  },
+  {
+    "key": "EnSlient",
+    "name": "Probe EnSlient",
+    "platform": null
+  },
+  {
+    "key": "SetHeatTargetTemp",
+    "name": "Probe SetHeatTargetTemp",
+    "platform": null
   }
 ]
