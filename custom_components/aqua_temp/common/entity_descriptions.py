@@ -8,6 +8,7 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.components.climate import ClimateEntityDescription, HVACMode
 from homeassistant.components.select import SelectEntityDescription
 from homeassistant.components.sensor import SensorEntityDescription
+from homeassistant.components.switch import SwitchEntityDescription
 from homeassistant.const import EntityCategory, Platform, UnitOfTemperature
 from homeassistant.helpers.entity import EntityDescription
 
@@ -50,7 +51,65 @@ class AquaTempSelectEntityDescription(
     platform: Platform | None = Platform.SELECT
 
 
+@dataclass(frozen=True, kw_only=True)
+class AquaTempSwitchEntityDescription(
+    SwitchEntityDescription, AquaTempEntityDescription
+):
+    """A protocol code that holds an on/off flag and can be written."""
+
+    platform: Platform | None = Platform.SWITCH
+    on_value: str = "1"
+    off_value: str = "0"
+
+
+@dataclass(frozen=True, kw_only=True)
+class AquaTempTimerHourSelectEntityDescription(
+    SelectEntityDescription, AquaTempEntityDescription
+):
+    """The hour of a local (on-device) timer, written with its minute code.
+
+    The pump's local timer only keeps whole hours, so the minute is always
+    written as 0.
+    """
+
+    platform: Platform | None = Platform.SELECT
+    minute_code: str
+
+
+TIMER_HOUR_OPTIONS = [f"{hour:02d}:00" for hour in range(24)]
+
+LOCAL_TIMER_ENTITY_DESCRIPTIONS: list[AquaTempEntityDescription] = [
+    AquaTempSwitchEntityDescription(
+        key="EnTimer1On",
+        name="Timer On",
+        icon="mdi:timer-play-outline",
+    ),
+    AquaTempSwitchEntityDescription(
+        key="EnTimer1Off",
+        name="Timer Off",
+        icon="mdi:timer-stop-outline",
+    ),
+    AquaTempTimerHourSelectEntityDescription(
+        key="SetTimer1StartHour",
+        name="Timer On Time",
+        icon="mdi:clock-start",
+        options=TIMER_HOUR_OPTIONS,
+        minute_code="SetTimer1StartMinute",
+    ),
+    AquaTempTimerHourSelectEntityDescription(
+        key="SetTimer1StopHour",
+        name="Timer Off Time",
+        icon="mdi:clock-end",
+        options=TIMER_HOUR_OPTIONS,
+        minute_code="SetTimer1StopMinute",
+    ),
+    # Polled so the current minute can be shown, not exposed as entities.
+    AquaTempEntityDescription(key="SetTimer1StartMinute", name="Timer On Minute"),
+    AquaTempEntityDescription(key="SetTimer1StopMinute", name="Timer Off Minute"),
+]
+
 DEFAULT_ENTITY_DESCRIPTIONS: list[AquaTempEntityDescription] = [
+    *LOCAL_TIMER_ENTITY_DESCRIPTIONS,
     AquaTempBinarySensorEntityDescription(
         key=API_STATUS,
         name="API Status",
