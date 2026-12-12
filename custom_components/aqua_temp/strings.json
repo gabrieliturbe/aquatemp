@@ -389,16 +389,16 @@
         "name": "Compressor [O01]"
       },
       "default_o02": {
-        "name": "High fan [O02]"
+        "name": "Circulate pump [O02]"
       },
       "default_o03": {
-        "name": "Low fan [O03]"
+        "name": "4-way valve [O03]"
       },
       "default_o04": {
-        "name": "Circulate pump [O04]"
+        "name": "High fan [O04]"
       },
       "default_o05": {
-        "name": "4-way valve [O05]"
+        "name": "Low fan [O05]"
       },
       "default_o06": {
         "name": "Exp. Valve [O06]"
@@ -1181,16 +1181,16 @@
         "name": "Compressor [O01]"
       },
       "1442284873216843776_o02": {
-        "name": "High fan [O02]"
+        "name": "Circulate pump [O02]"
       },
       "1442284873216843776_o03": {
-        "name": "Low fan [O03]"
+        "name": "4-way valve [O03]"
       },
       "1442284873216843776_o04": {
-        "name": "Circulate pump [O04]"
+        "name": "High fan [O04]"
       },
       "1442284873216843776_o05": {
-        "name": "4-way valve [O05]"
+        "name": "Low fan [O05]"
       },
       "1442284873216843776_o06": {
         "name": "Exp. Valve [O06]"
