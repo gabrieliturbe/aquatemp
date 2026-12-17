@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.1
+
+- Retry failed requests after 1 second instead of 1000 seconds
+- Time out API requests after 30 seconds
+
 ## 3.0.37
 
 - Initialize data using `async_request_refresh` instead of `async_config_entry_first_refresh` to remove warning message

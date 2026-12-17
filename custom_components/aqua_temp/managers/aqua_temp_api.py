@@ -6,7 +6,7 @@ import json
 import logging
 import sys
 
-from aiohttp import ClientResponseError, ClientSession
+from aiohttp import ClientResponseError, ClientSession, ClientTimeout
 
 from custom_components.aqua_temp.models.exceptions import (
     InvalidTokenError,
@@ -21,6 +21,8 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from ..common.api_types import DEVICE_LISTS, DEVICE_REQUEST_PARAMETERS, APIParam
 from ..common.consts import (
     API_MAX_ATTEMPTS,
+    API_REQUEST_TIMEOUT_SECONDS,
+    API_RETRY_DELAY_SECONDS,
     CONFIG_HVAC_MAXIMUM,
     CONFIG_HVAC_MINIMUM,
     CONFIG_HVAC_SET,
@@ -169,7 +171,7 @@ class AquaTempAPI:
 
         if error is not None:
             if attempt < API_MAX_ATTEMPTS:
-                await sleep(1000)
+                await sleep(API_RETRY_DELAY_SECONDS)
 
                 await self._internal_update(attempt + 1)
 
@@ -444,7 +446,7 @@ class AquaTempAPI:
 
         if error is not None:
             if attempt < API_MAX_ATTEMPTS:
-                await sleep(1000)
+                await sleep(API_RETRY_DELAY_SECONDS)
 
                 await self._connect()
 
@@ -641,7 +643,11 @@ class AquaTempAPI:
             _LOGGER.info(f"Sending request to control device, Data: {data}")
 
         async with self._session.post(
-            url, headers=self._headers, json=data, ssl=False
+            url,
+            headers=self._headers,
+            json=data,
+            ssl=False,
+            timeout=ClientTimeout(total=API_REQUEST_TIMEOUT_SECONDS),
         ) as response:
             response.raise_for_status()
 
