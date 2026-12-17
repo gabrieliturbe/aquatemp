@@ -2,7 +2,7 @@
 
 ## 3.1.1
 
-- Retry failed requests after 1 second instead of 1000 seconds
+- Retry failed requests after 10 seconds instead of 1000 seconds
 - Time out API requests after 30 seconds
 
 ## 3.0.37
